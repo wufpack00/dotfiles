@@ -24,7 +24,7 @@ set -eufo pipefail
 # Add third-party marketplaces
 {{ range $marketplaces -}}
 claude plugin marketplace add {{ . }}
-{{- end }}
+{{ end }}
 
 # Install plugins
 {{ range $plugins -}}
