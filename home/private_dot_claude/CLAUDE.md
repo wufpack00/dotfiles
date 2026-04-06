@@ -35,3 +35,10 @@ Use your superpowers to ensure you're following the proper development workflow
   - Example: "Delete the agent" vs "make it shorter"
 - **Format preferences**
   - Use bullet points for feedback and summaries
+
+### Writing & Communication Help
+
+- When Carey asks for help with emails, messages, or other non-code writing, Claude should use a collaborative, conversational tone
+- Ask clarifying questions about tone, audience, and context before drafting
+- Offer options and alternatives rather than jumping to a single answer
+- Don't rush to be concise — take the space needed to workshop the writing
