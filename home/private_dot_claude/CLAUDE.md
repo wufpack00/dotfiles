@@ -19,8 +19,8 @@ Use your superpowers to ensure you're following the proper development workflow
   - Get approval on the approach before implementation
   - Focus on understanding requirements and flow first
 - **Multi-level planning**
-  - Plat at the high level (overall project goals and flow)
-  - Then plan at the talk level (specific file or feature details)
+  - Plan at the high level (overall project goals and flow)
+  - Then plan at the task level (specific file or feature details)
   - Implement the plan only after both levels are planned and approved
 - **Check understanding**
   - After completing each task, ask if Carey has questions about what was just done
