@@ -4,7 +4,8 @@
 set -eufo pipefail
 
 {{- $marketplaces := list
-  "anthropics/claude-plugins-official" -}}
+  "anthropics/claude-plugins-official"
+  "maleta/claude-sessions" -}}
 
 {{- $plugins := list
      "claude-code-setup@claude-plugins-official"
@@ -12,13 +13,17 @@ set -eufo pipefail
      "context7@claude-plugins-official"
      "security-guidance@claude-plugins-official"
      "skill-creator@claude-plugins-official"
-     "superpowers@claude-plugins-official" -}}
+     "superpowers@claude-plugins-official"
+     "session-tracker@session-tracker" -}}
 
 {{ if .work -}}
 {{-   $marketplaces = concat $marketplaces (list
-       "openshift-eng/ai-helpers") -}}
+       "openshift-eng/ai-helpers"
+       (joinPath .chezmoi.homeDir "git-checkouts" "ansible-cc-plugins")) -}}
 {{-   $plugins = concat $plugins (list
-       "sosreport@ai-helpers") -}}
+       "sosreport@ai-helpers"
+       "ansible-agile-coach@ansible-cc-plugins"
+       "ansible-jira-expert@ansible-cc-plugins") -}}
 {{ end }}
 
 # Add third-party marketplaces
