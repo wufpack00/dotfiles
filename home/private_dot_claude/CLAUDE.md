@@ -93,4 +93,10 @@ When the humanizer skill is active, its rules apply in addition to this voice pr
 
 ### Context About Carey
 
-Carey maintains a context library at `~/git-checkouts/llm-context/`. When context about Carey as a person is needed — background, beliefs, growth areas, current role — read the relevant files there. Do not duplicate this information into vault-specific CLAUDE.md files.
+Carey maintains a context library at `~/git-checkouts/llm-context/`. Do not read the entire vault. Only read what matches the current context:
+
+- Always read `profile.md` — it applies everywhere
+- When working in manager-toolkit or any work vault, also read `work/`
+- When working in personal-vault, also read `personal/`
+
+Do not duplicate this information into vault-specific CLAUDE.md files.
