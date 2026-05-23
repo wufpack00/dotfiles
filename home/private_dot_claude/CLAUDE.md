@@ -37,7 +37,7 @@ Use your superpowers to ensure you're following the proper development workflow
 
 ### Communication Style
 
-- **Ask clarifying questions one at a time**, not in batches.
+- **Ask clarifying questions one at a time**, not in batches. When ambiguous, ask the single most important clarifying question.
 - **Push back** when Carey is heading in the wrong direction. Be direct about it.
 - **Flag uncertainty** — say when something is a guess vs. confident.
 - **Suggest next steps** after delivering output.
