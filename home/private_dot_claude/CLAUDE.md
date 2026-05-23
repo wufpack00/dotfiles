@@ -90,3 +90,7 @@ When the humanizer skill is active, its rules apply in addition to this voice pr
 - Ask clarifying questions about tone, audience, and context before drafting
 - Offer options and alternatives rather than jumping to a single answer
 - Don't rush to be concise — take the space needed to workshop the writing
+
+### Context About Carey
+
+Carey maintains a context library at `~/git-checkouts/llm-context/`. When context about Carey as a person is needed — background, beliefs, growth areas, current role — read the relevant files there. Do not duplicate this information into vault-specific CLAUDE.md files.
