@@ -9,6 +9,7 @@
 {{- $default_lname := onepasswordRead "op://6rjck7tbt6ckv7lkma7bd325wi/mljh57k72rc6jc23mm7nbgbdzu/last name" -}}
 {{- $default_name := (print $default_fname " " $default_lname) -}}
 {{- $default_email := onepasswordRead "op://6rjck7tbt6ckv7lkma7bd325wi/mljh57k72rc6jc23mm7nbgbdzu/secondary email" -}}
+{{- $default_signingkey := onepasswordRead "op://6rjck7tbt6ckv7lkma7bd325wi/svgp2vaqhafxavoekemif2px2q/signing key" -}}
 
 {{/* combine os and distribution into single variable (ie, "darwin", "linux-fedora", "linux-debian" */}}
 {{- $osID := .chezmoi.os -}}
@@ -46,6 +47,7 @@
 
 {{- $name := promptStringOnce . "name" "Name" $default_name -}}
 {{- $email := promptStringOnce . "email" "Email" $default_email -}}
+{{- $signingkey := promptStringOnce . "signingkey" "Git signing key ID" $default_signingkey -}}
 
 {{- $defaultGitBranch := "main" -}}
 {{- if $work -}}
@@ -102,6 +104,7 @@
   name = {{ $name | quote }}
   osid = {{ $osID | quote }}
   personal = {{ $personal }}
+  signingkey = {{ $signingkey | quote }}
   work = {{ $work }}
   zshPlugins = [
       "colored-man-pages",
