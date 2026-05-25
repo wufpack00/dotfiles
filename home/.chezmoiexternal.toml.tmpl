@@ -44,11 +44,6 @@
 {{-   end }}
 {{- end }}
 
-["git-checkouts/llm-context"]
-    type = "git-repo"
-    url = "https://github.com/wufpack00/llm-context.git"
-    refreshPeriod = "168h"
-
 [".oh-my-zsh"]
     type = "archive"
     url = "https://github.com/ohmyzsh/ohmyzsh/archive/master.tar.gz"
@@ -91,3 +86,9 @@
     url = "https://github.com/romkatv/powerlevel10k/archive/{{ (gitHubLatestRelease "romkatv/powerlevel10k").TagName }}.tar.gz"
     exact = true
     stripComponents = 1
+
+{{ if lookPath "claude" -}}
+["git-checkouts/llm-context"]
+    type = "git-repo"
+    url = "https://github.com/wufpack00/llm-context.git"
+{{- end }}
