@@ -41,6 +41,9 @@ set -eufo pipefail
   "bitwarden"
   "claude-code" )
 -}}
+{{- $brews = concat $brews ( list
+  "rtk" )
+-}}
 {{- end -}}
 
 {{- if .personal -}}
