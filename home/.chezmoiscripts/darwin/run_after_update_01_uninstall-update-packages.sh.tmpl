@@ -1,14 +1,13 @@
 {{ if lookPath "brew" -}}
-    #!/bin/bash
+#!/bin/bash
 
-    # Stop script on error
-    set -eo pipefail
+set -eo pipefail
 
     {{ range $package := list
       "docker"
       "docker-desktop"
     }}
-    if brew list | grep "{{ $package }}" &> /dev/null; then
+    if brew list | grep "^{{ $package }}$" &> /dev/null; then
         echo "Removing Homebrew formula/casks..."
         brew uninstall "{{ $package }}"
     fi
@@ -18,5 +17,24 @@
     # Update Homebrew
     echo "Updating Homebrew formula/casks..."
     brew update && brew outdated && brew upgrade && brew cleanup
+
+    {{ if lookPath "mas" -}}
+
+    {{/* e.g. "App Name" 1234567 */}}
+    {{ $mas_uninstall := dict
+    }}
+    {{ range $app_name, $app_id := $mas_uninstall }}
+    if mas list | grep "^ *{{ $app_id }} " &> /dev/null; then
+        echo "Uninstalling Mac App Store app {{ $app_name }}..."
+        sudo mas uninstall "{{ $app_id }}"
+    fi
+
+    {{ end }}
+
+    # Update Mac App Store apps
+    echo "Updating Mac App Store apps..."
+    mas upgrade
+
+    {{ end }}
 
 {{ end }}
