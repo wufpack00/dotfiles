@@ -1,0 +1,22 @@
+{
+  "buttons" : {
+    "opacity" : 0.33,
+    "backgroundColor" : "#44475a",
+    "foregroundColor" : "#6272a4"
+  },
+  "name" : "Dracula",
+  "author" : "wufpack00",
+  "text" : {
+    "color" : "#f8f8f2"
+  },
+  "window" : {
+    "opacity" : 1,
+    "color" : "#282a36",
+    "blurMode" : "dark"
+  },
+  "okButton" : {
+    "opacity" : 1,
+    "backgroundColor" : "#bd93f9",
+    "foregroundColor" : "#f8f8f2"
+  }
+}

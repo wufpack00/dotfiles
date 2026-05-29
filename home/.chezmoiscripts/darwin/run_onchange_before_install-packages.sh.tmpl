@@ -113,6 +113,11 @@ set -eufo pipefail
   "Rakuten Cash Back" 1451893560 )
 -}}
 {{   end -}}
+{{   if .work -}}
+{{-   $mas_apps = mustMerge $mas_apps ( dict
+  "In Your Face" 1476964367 )
+-}}
+{{   end -}}
 
 brew bundle --file=/dev/stdin <<EOF
 {{ range ( $taps | sortAlpha | uniq ) -}}
