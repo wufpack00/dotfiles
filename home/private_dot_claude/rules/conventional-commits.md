@@ -30,3 +30,4 @@ Rules:
 - Use scope when the change targets a specific area (e.g., `fix(git): ...`)
 - Body explains "why", not "what" — keep it to 1-2 sentences
 - Breaking changes get a `!` after the type: `feat!: remove legacy auth`
+- AI attribution footer uses `Assisted-by:`, not `Co-Authored-By:`
