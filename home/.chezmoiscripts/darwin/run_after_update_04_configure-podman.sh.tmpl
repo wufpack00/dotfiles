@@ -1,0 +1,35 @@
+{{- if .install.containers -}}
+#!/usr/bin/env bash
+
+set -eufo pipefail
+
+DESIRED_MEMORY=8192
+
+command -v podman >/dev/null || exit 0
+
+if ! podman machine inspect >/dev/null 2>&1; then
+  echo "Initializing podman machine with ${DESIRED_MEMORY}MiB memory..."
+  podman machine init --memory "$DESIRED_MEMORY" --now
+  exit 0
+fi
+
+current_memory=$(podman machine inspect --format '{{ "{{" }}.Resources.Memory{{ "}}" }}')
+machine_state=$(podman machine inspect --format '{{ "{{" }}.State{{ "}}" }}')
+
+if [[ "$current_memory" -eq "$DESIRED_MEMORY" ]]; then
+  if [[ "$machine_state" != "running" ]]; then
+    echo "Starting podman machine..."
+    podman machine start
+  fi
+  exit 0
+fi
+
+echo "Updating podman machine memory from ${current_memory}MiB to ${DESIRED_MEMORY}MiB..."
+
+if [[ "$machine_state" == "running" ]]; then
+  podman machine stop
+fi
+
+podman machine set --memory "$DESIRED_MEMORY"
+podman machine start
+{{- end -}}
