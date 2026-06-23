@@ -4,8 +4,7 @@
 set -eufo pipefail
 
 {{- $marketplaces := list
-  "anthropics/claude-plugins-official"
-  "maleta/claude-sessions" -}}
+  "anthropics/claude-plugins-official" -}}
 
 {{- $plugins := list
      "claude-code-setup@claude-plugins-official"
@@ -13,8 +12,7 @@ set -eufo pipefail
      "context7@claude-plugins-official"
      "security-guidance@claude-plugins-official"
      "skill-creator@claude-plugins-official"
-     "superpowers@claude-plugins-official"
-     "session-tracker@session-tracker" -}}
+     "superpowers@claude-plugins-official" -}}
 
 {{ if .work -}}
 {{-   $marketplaces = concat $marketplaces (list
