@@ -68,8 +68,12 @@ set -eufo pipefail
 {{- end -}}
 
 {{- if .install.containers -}}
+{{- $taps = concat $taps ( list
+  "libkrun/krun" )
+-}}
 {{- $brews = concat $brews ( list
   "podman"
+  "krunkit"
   "hadolint"
   "minikube"
   "k9s" )
@@ -122,6 +126,13 @@ set -eufo pipefail
   "In Your Face" 1476964367 )
 -}}
 {{   end -}}
+
+{{ range ( $taps | sortAlpha | uniq ) -}}
+{{ if not (hasPrefix "homebrew/" .) -}}
+brew tap {{ . }} 2>/dev/null || true
+brew trust {{ . }} 2>/dev/null || true
+{{ end -}}
+{{ end -}}
 
 brew bundle --file=/dev/stdin <<EOF
 {{ range ( $taps | sortAlpha | uniq ) -}}
