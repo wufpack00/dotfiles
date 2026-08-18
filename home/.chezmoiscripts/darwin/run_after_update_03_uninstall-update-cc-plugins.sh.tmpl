@@ -16,13 +16,24 @@ fi
 
 {{ end }}
 
-# Update marketplace(s) from their source
+# Update marketplace(s) from their source. Fail hard here: if this doesn't
+# refresh, every plugin update below runs against stale metadata and silently
+# updates nothing.
 claude plugin marketplace update
 
-# Upgrade installed plugins to latest version
-echo "${installed}" | while read -r plugin; do
-    echo "Updating ${plugin}..."
-    claude plugin update "${plugin}" || echo "Failed to update ${plugin}"
+# Upgrade installed plugins to latest version, honoring each plugin's scope.
+# `claude plugin update` without --scope only touches user-scoped installs, so
+# project-scoped plugins (e.g. daily-brief) get silently skipped. Project-scoped
+# updates must also run from within the plugin's project directory.
+claude plugin list --json | jq -r '.[] | [.id, .scope, (.projectPath // "")] | @tsv' |
+while IFS="$(printf '\t')" read -r plugin scope project_path; do
+    echo "Updating ${plugin} (scope=${scope})..."
+    if [ "${scope}" = "project" ] && [ -n "${project_path}" ]; then
+        ( cd "${project_path}" && claude plugin update "${plugin}" --scope project ) \
+            || echo "Failed to update ${plugin}"
+    else
+        claude plugin update "${plugin}" --scope user || echo "Failed to update ${plugin}"
+    fi
 done
 
 {{ end }}
