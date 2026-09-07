@@ -116,7 +116,9 @@ set -eufo pipefail
 {{- end -}}
 
 {{ $mas_apps := dict
-  "1Password for Safari" 1569813296 }}
+  "1Password for Safari" 1569813296
+  "NUIO" 6472573124
+}}
 {{   if .personal -}}
 {{-   $mas_apps = mustMerge $mas_apps ( dict
   "JSON Helper for ApplesScript" 453114608
