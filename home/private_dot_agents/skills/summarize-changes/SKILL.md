@@ -5,7 +5,7 @@ description: Summarizes uncommitted changes and flags anything risky. Use when t
 
 ## Current changes
 
-!`git diff HEAD`
+Before summarizing, run `git diff HEAD` from the repository root and use its output as the source of truth.
 
 ## Instructions
 

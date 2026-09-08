@@ -2,7 +2,6 @@
 name: humanizer
 description: |
   Apply human writing rules to all written output. Use this skill in TWO situations: (1) When the user asks to "humanize" writing, "make it sound more natural", "de-AI this", "make this less robotic", "rewrite to sound human", "clean up AI writing", or says text "sounds like ChatGPT" or "reads like AI". (2) When drafting ANY writing for the user: emails, Slack messages, documents, announcements, reports, summaries, proposals, memos, or any prose meant for human readers. If you are writing words that a person will read, use this skill. The only exceptions are code, commit messages, and structured data like JSON or YAML.
-user-invocable: true
 ---
 
 ## What this skill does

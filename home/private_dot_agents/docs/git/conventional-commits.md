@@ -1,9 +1,6 @@
----
-description: Use conventional commit format for all git commits
-globs:
----
+# Git Commit Conventions
 
-When committing changes, Claude must use the Conventional Commits format:
+When committing changes, use the Conventional Commits format:
 
 ```
 <type>[optional scope]: <description>
@@ -14,6 +11,7 @@ When committing changes, Claude must use the Conventional Commits format:
 ```
 
 Types:
+
 - `feat` — new feature or functionality
 - `fix` — bug fix
 - `refactor` — code restructuring without behavior change
@@ -25,6 +23,7 @@ Types:
 - `perf` — performance improvements
 
 Rules:
+
 - Type and description are required, scope and body are optional
 - Description is lowercase, imperative mood, no period at end
 - Use scope when the change targets a specific area (e.g., `fix(git): ...`)

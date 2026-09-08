@@ -28,7 +28,6 @@ set -eufo pipefail
      "1password-cli"
      "alfred"
      "bartender"
-     "claude"
      "google-chrome"
      "hazel"
      "logi-options+"
@@ -38,12 +37,13 @@ set -eufo pipefail
 
 {{- if .work -}}
 {{- $casks = concat $casks ( list
-  "bitwarden"
-  "claude-code" )
+  "bitwarden" )
 -}}
+{{- end -}}
+
+{{- if or (has "claude-code" .preferences.aiTools) (has "chatgpt" .preferences.aiTools) -}}
 {{- $brews = concat $brews ( list
-  "rtk"
-  "gemini-cli" )
+  "rtk" )
 -}}
 {{- end -}}
 
@@ -57,6 +57,7 @@ set -eufo pipefail
 -}}
 {{- end -}}
 
+{{- $casks = concat $casks .preferences.aiTools }}
 {{- $casks = concat $casks .preferences.chatApps }}
 {{- $casks = concat $casks .preferences.collabApps }}
 {{- $casks = concat $casks .preferences.meetApps }}
@@ -97,9 +98,6 @@ set -eufo pipefail
 {{- $brews = concat $brews ( list
   "ansible"
   "hashicorp/tap/terraform" )
--}}
-{{- $casks = concat $casks ( list
-  "vagrant" )
 -}}
 {{- end -}}
 
