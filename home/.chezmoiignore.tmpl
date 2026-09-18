@@ -29,7 +29,7 @@ Library
 .claude/**
 {{ end }}
 
-{{ if (stat "/Applications/ChatGPT.app") -}}
+{{ if not (stat "/Applications/ChatGPT.app") -}}
 .agents/**
 .codex/**
 {{ end }}

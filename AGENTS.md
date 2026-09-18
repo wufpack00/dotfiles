@@ -19,20 +19,20 @@ Secrets are stored in 1Password and accessed via `op` CLI — never hardcode cre
 
 ## Chezmoi Naming Conventions
 
-| Prefix/Suffix | Meaning |
-|---|---|
-| `dot_` | File starts with `.` on target |
-| `private_dot_` | Private (0700/0600) dotfile |
-| `symlink_` | Symlink on target |
-| `.tmpl` | Go template — rendered before placement |
+| Prefix/Suffix          | Meaning                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| `dot_`                 | File starts with `.` on target                              |
+| `private_dot_`         | Private (0700/0600) dotfile                                 |
+| `symlink_`             | Symlink on target                                           |
+| `.tmpl`                | Go template — rendered before placement                     |
 | `run_onchange_before_` | Script runs before apply, re-runs when content hash changes |
-| `run_onchange_after_` | Script runs after apply, re-runs when content hash changes |
-| `run_after_update_` | Script runs after every `chezmoi update` |
+| `run_onchange_after_`  | Script runs after apply, re-runs when content hash changes  |
+| `run_after_update_`    | Script runs after every `chezmoi update`                    |
 
 ## Script Execution Order
 
 Scripts in `.chezmoiscripts/` run in alphabetical order within their category.
-Numbering prefix (01_, 02_, 03_) controls ordering within a phase:
+Numbering prefix (01*, 02*, 03\_) controls ordering within a phase:
 
 1. `run_onchange_before_` — install packages (Homebrew)
 2. Files are applied
@@ -45,8 +45,8 @@ Defined in `.chezmoi.toml.tmpl` — key variables available in templates:
 
 - `.personal` / `.work` / `.ephemeral` / `.headless` — machine type booleans
 - `.osid` — combined OS identifier (e.g., `darwin`, `linux-fedora`)
-- `.install.containers` / `.install.golang` / `.install.iac` / `.install.python` — tool toggles
-- `.preferences.chatApps` / `.collabApps` / `.meetApps` / `.manageDock` — app preferences
+- `.install.containers` / `.install.golang` / `.install.iac` / `.install.python` — tooling groups toggles
+- `.preferences.aiTools` / `.chatApps` / `.collabApps` / `.meetApps` / `.manageDock` — selectable app preferences
 
 ## Testing Templates
 
@@ -92,6 +92,6 @@ Claude Code plugins, commands, and hooks are Claude-specific. Shared instruction
 
 ## Cross-runtime agent files
 
-- `AGENTS.md` is the canonical repository instruction file; `CLAUDE.md` is a compatibility symlink for Claude Code.
+- `AGENTS.md` is the canonical repository instruction file; `CLAUDE.md` is a compatibility import for Claude Code.
 - Shared user instructions are sourced from `home/private_dot_agents/AGENTS.md`.
 - Shared skills are sourced from `home/private_dot_agents/skills/` and exposed to Claude Code through `~/.claude/skills`.
