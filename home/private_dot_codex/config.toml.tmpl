@@ -1,0 +1,77 @@
+model = "gpt-6-luna"
+model_reasoning_effort = "xhigh"
+model_context_window = 872000
+model_auto_compact_token_limit = 860000
+mcp_optional_startup_grace_ms = 0
+
+[mcp_servers.google-workspace]
+enabled = true
+command = "/opt/homebrew/bin/uvx"
+args = [
+  "workspace-mcp",
+  "--tools",
+  "gmail",
+  "calendar",
+  "tasks",
+  "drive",
+  "docs",
+  "sheets",
+  "slides",
+]
+
+[mcp_servers.google-workspace.env]
+USER_GOOGLE_EMAIL = "{{ onepasswordRead "op://AI/GCP OAuth/USER_GOOGLE_EMAIL" }}"
+GOOGLE_OAUTH_CLIENT_ID = "{{ onepasswordRead "op://AI/GCP OAuth/client_id" }}"
+GOOGLE_OAUTH_CLIENT_SECRET = "{{ onepasswordRead "op://AI/GCP OAuth/client_secret" }}"
+OAUTHLIB_INSECURE_TRANSPORT = "1"
+
+[mcp_servers.mcp-slack]
+enabled = true
+startup_timeout_sec = 120
+command = "/Users/carogers/.local/share/slack-mcp/run-slack-mcp.sh"
+
+[mcp_servers.mcp-atlassian]
+enabled = true
+command = "/opt/homebrew/bin/uvx"
+args = ["mcp-atlassian"]
+
+[mcp_servers.mcp-atlassian.env]
+JIRA_URL = "{{ onepasswordRead "op://AI/Atlassian Cloud/JIRA_URL" }}"
+JIRA_USERNAME = "{{ onepasswordRead "op://AI/Atlassian Cloud/JIRA_USERNAME" }}"
+JIRA_API_TOKEN = "{{ onepasswordRead "op://AI/Atlassian Cloud/JIRA_API_TOKEN" }}"
+JIRA_PROJECTS_FILTER = "{{ onepasswordRead "op://AI/Atlassian Cloud/JIRA_PROJECTS_FILTER" }}"
+
+[mcp_servers.dataverse]
+enabled = true
+url = "https://mcp.dataverse.redhat.com/mcp/"
+
+[projects."{{- .chezmoi.homeDir -}}/git-checkouts/manager-toolkit"]
+trust_level = "trusted"
+
+[projects."{{- .chezmoi.homeDir -}}/git-checkouts/ansible-cc-plugins"]
+trust_level = "trusted"
+
+[projects."{{- .chezmoi.homeDir -}}/git-checkouts/ansible-mgr-ai"]
+trust_level = "trusted"
+
+[projects."{{- .chezmoi.homeDir -}}/git-checkouts/observability-framework-tooling"]
+trust_level = "trusted"
+
+[marketplaces.ansible-cc-plugins]
+source_type = "local"
+source = "{{- .chezmoi.homeDir -}}/git-checkouts/ansible-cc-plugins"
+
+[plugins."ansible-agile-coach@ansible-cc-plugins"]
+enabled = true
+
+[plugins."ansible-jira-expert@ansible-cc-plugins"]
+enabled = true
+
+[plugins."daily-brief@ansible-cc-plugins"]
+enabled = true
+
+[plugins."doc-tools@ansible-cc-plugins"]
+enabled = true
+
+[plugins."code-review@openai-bundled"]
+enabled = true
