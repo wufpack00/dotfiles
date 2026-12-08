@@ -1,0 +1,136 @@
+{
+  // OpenCode 2.x configuration for CI agent runs.
+  "$schema": "https://opencode.ai/config.json",
+  // Default to a capable open weights model which is currently heavily subsidized
+  "model": "zai/glm-5.3",
+  // Sharing isn't implemented in V2 yet; keep it off by default when it lands because we often expect usage on private data
+  "share": "disabled",
+  // OpenCode has really good support for "subagents" which you should consider using.
+  // For example, a simple pattern is to include "ask @sol for architecture review" in your prompts.
+  // The versioned model pins below are auto-bumped to the newest models.dev
+  // family member by `just models-apply`; do not hand-edit them.
+  "agents": {
+    // Hosted open-weight subagents; invoke with @muse-spark and @deepseek.
+    "muse-spark": { "model": "meta/muse-spark-open", "mode": "subagent" },
+    "deepseek": { "model": "deepseek/deepseek-flash", "mode": "subagent" },
+    // OpenAI models
+    "sol": {
+      "model": "openai/gpt-6.2-sol",
+      "mode": "subagent"
+    },
+    "luna": {
+      "model": "openai/gpt-6-luna",
+      "mode": "subagent"
+    },
+    "astra": { "model": "openai/gpt-6.2-astra", "mode": "subagent" },
+    // Gemini models
+    "flash": {
+      "model": "google/gemini-3.8-flash",
+      "mode": "subagent"
+    },
+    // Anthropic models
+    "sonnet": { "model": "anthropic/claude-sonnet-5-5", "mode": "subagent" },
+    "opus": { "model": "anthropic/claude-opus-5-5", "mode": "subagent" }
+  },
+  "providers": {
+    // The hosted open-weight models ride OpenCode's builtin models.dev
+    // catalog: the provider IDs below collide with catalog providers, so
+    // their models, capabilities, and packages come from the catalog merge,
+    // and each entry's "modelID" aliases the wire ID the EnMaaS gateway
+    // expects. This block is hand-maintained (not generated); limits are the
+    // gateway-verified values from docs/gateway.md, overriding the catalog's
+    // upstream defaults where they differ.
+    "zai": {
+      "settings": { "baseURL": "https://api.enmaas.devshift.net/v1" },
+      "env": ["ENMAAS_API_KEY"],
+      "models": {
+        "glm-5.3": {
+          "modelID": "rits/zai-org/glm-5-3",
+          "limit": { "context": 1048576, "output": 131072 },
+          "compatibility": { "supportsDeveloperRole": false }
+        }
+      }
+    },
+    "deepseek": {
+      "settings": { "baseURL": "https://api.enmaas.devshift.net/v1" },
+      "env": ["ENMAAS_API_KEY"],
+      "models": {
+        // The catalog's id for the DeepSeek V4.1 Flash (1017 refresh) family;
+        // output is a practical client-side ceiling, not a gateway limit.
+        "deepseek-flash": {
+          "modelID": "rits/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+          "limit": { "context": 1048576, "output": 262144 },
+          "compatibility": { "supportsDeveloperRole": false }
+        }
+      }
+    },
+    "meta": {
+      "settings": { "baseURL": "https://api.enmaas.devshift.net/v1" },
+      "env": ["ENMAAS_API_KEY"],
+      "models": {
+        // Reasoning model with tool calling; output is a client-side
+        // ceiling, not a gateway limit.
+        "muse-spark-open": {
+          "modelID": "rits/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+          "limit": { "context": 1048576, "output": 131072 },
+          "compatibility": { "supportsDeveloperRole": false }
+        }
+      }
+    },
+    "google": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.enmaas.devshift.net/v1",
+        "apiKey": "{env:ENMAAS_API_KEY}"
+      },
+      "env": ["ENMAAS_API_KEY"]
+    },
+    "anthropic": {
+      "settings": { "baseURL": "https://api.enmaas.devshift.net/v1" },
+      "env": ["ENMAAS_API_KEY"],
+      "models": {
+        // The proxy only accepts thinking: {type: "adaptive"} for claude.
+        "claude-opus-5-5": {
+          "settings": { "thinking": { "type": "adaptive" } }
+        },
+        "claude-sonnet-5-5": {
+          "settings": { "thinking": { "type": "adaptive" } }
+        }
+      }
+    },
+    "openai": {
+      "settings": { "baseURL": "https://api.enmaas.devshift.net/v1" },
+      "env": ["ENMAAS_API_KEY"]
+    }
+  },
+  // Remote MCP servers live under mcp.servers in V2. workspace-mcp (Red Hat
+  // Google Workspace) uses OAuth; sign in with /mcps if it reports
+  // "needs authentication".
+  "mcp": {
+    "servers": {
+      "workspace-mcp": {
+        "type": "remote",
+        "url": "https://gworkspace.corp.redhat.com/mcp",
+        "oauth": {
+          "callback_port": 19876,
+          "redirect_uri": "http://127.0.0.1:19876/callback"
+        }
+      },
+      "slack": {
+        "type": "local",
+        "command": [
+          "{{- .chezmoi.homeDir -}}/.local/share/slack-mcp/run-slack-mcp.sh"
+        ]
+      },
+      "atlassian": {
+        "type": "remote",
+        "url": "https://mcp.atlassian.com/v2/mcp"
+      },
+      "redhat-docs": {
+        "type": "remote",
+        "url": "https://docs-mcp.api.redhat.com/mcp"
+      }
+    }
+  },
+  "shell": "zsh"
+}

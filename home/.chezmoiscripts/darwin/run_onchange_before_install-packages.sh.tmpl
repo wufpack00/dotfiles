@@ -36,8 +36,15 @@ set -eufo pipefail
      "visual-studio-code" -}}
 
 {{- if .work -}}
+{{- $brews = concat $brews ( list
+  "gh"
+  "glab"
+  "uv" )
+-}}
 {{- $casks = concat $casks ( list
-  "bitwarden" )
+  "bitwarden"
+  "obsidian"
+  "opencode-desktop" )
 -}}
 {{- end -}}
 
@@ -78,7 +85,7 @@ set -eufo pipefail
   "libepoxy"
   "libkrun"
   "molten-vk"
-  "virglrenderer"
+  "virglrenderer-krun"
   "hadolint"
   "minikube"
   "k9s" )

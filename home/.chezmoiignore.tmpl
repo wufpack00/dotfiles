@@ -26,10 +26,16 @@ Library
 {{ end }}
 
 {{ if not (lookPath "claude") -}}
+.agents/**
 .claude/**
 {{ end }}
 
 {{ if not (stat "/Applications/ChatGPT.app") -}}
 .agents/**
 .codex/**
+{{ end }}
+
+{{ if not (stat "/Applications/OpenCode.app") -}}
+.agents/**
+.opencode/**
 {{ end }}
