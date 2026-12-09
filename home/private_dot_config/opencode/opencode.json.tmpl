@@ -1,36 +1,41 @@
 {
-  // OpenCode 2.x configuration for CI agent runs.
+ // OpenCode 2.x configuration for CI agent runs.
   "$schema": "https://opencode.ai/config.json",
-  // Default to a capable open weights model which is currently heavily subsidized
+  // Default to a capable open weights model which is currently heavily subsidized.
   "model": "zai/glm-5.3",
   // Sharing isn't implemented in V2 yet; keep it off by default when it lands because we often expect usage on private data
   "share": "disabled",
   // OpenCode has really good support for "subagents" which you should consider using.
   // For example, a simple pattern is to include "ask @sol for architecture review" in your prompts.
-  // The versioned model pins below are auto-bumped to the newest models.dev
-  // family member by `just models-apply`; do not hand-edit them.
+  // The latestPins-tracked model pins below are auto-bumped to the newest
+  // models.dev family member by `just models-apply` (patterns live in
+  // configs/models.json, opencode.latestPins); do not hand-edit those.
   "agents": {
-    // Hosted open-weight subagents; invoke with @muse-spark and @deepseek.
+    // Other open weights models
     "muse-spark": { "model": "meta/muse-spark-open", "mode": "subagent" },
-    "deepseek": { "model": "deepseek/deepseek-flash", "mode": "subagent" },
+    "inkling": { "model": "inkling/Inkling-2-Small", "mode": "subagent" },
     // OpenAI models
     "sol": {
       "model": "openai/gpt-6.2-sol",
-      "mode": "subagent"
+      "mode": "subagent",
     },
     "luna": {
       "model": "openai/gpt-6-luna",
-      "mode": "subagent"
+      "mode": "subagent",
     },
     "astra": { "model": "openai/gpt-6.2-astra", "mode": "subagent" },
     // Gemini models
     "flash": {
       "model": "google/gemini-3.8-flash",
-      "mode": "subagent"
+      "mode": "subagent",
     },
+    "argon": { "model": "google/gemini-4-argon", "mode": "subagent" },
+    "carbon": { "model": "google/gemini-4-carbon", "mode": "subagent" },
+    "hydrogen": { "model": "google/gemini-4-hydrogen", "mode": "subagent" },
+    "neon": { "model": "google/gemini-4-neon", "mode": "subagent" },
     // Anthropic models
     "sonnet": { "model": "anthropic/claude-sonnet-5-5", "mode": "subagent" },
-    "opus": { "model": "anthropic/claude-opus-5-5", "mode": "subagent" }
+    "opus": { "model": "anthropic/claude-opus-5-5", "mode": "subagent" },
   },
   "providers": {
     // The hosted open-weight models ride OpenCode's builtin models.dev
@@ -51,19 +56,6 @@
         }
       }
     },
-    "deepseek": {
-      "settings": { "baseURL": "https://api.enmaas.devshift.net/v1" },
-      "env": ["ENMAAS_API_KEY"],
-      "models": {
-        // The catalog's id for the DeepSeek V4.1 Flash (1017 refresh) family;
-        // output is a practical client-side ceiling, not a gateway limit.
-        "deepseek-flash": {
-          "modelID": "rits/deepseek-ai/DeepSeek-V4.1-Flash-1017",
-          "limit": { "context": 1048576, "output": 262144 },
-          "compatibility": { "supportsDeveloperRole": false }
-        }
-      }
-    },
     "meta": {
       "settings": { "baseURL": "https://api.enmaas.devshift.net/v1" },
       "env": ["ENMAAS_API_KEY"],
@@ -73,6 +65,29 @@
         "muse-spark-open": {
           "modelID": "rits/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
           "limit": { "context": 1048576, "output": 131072 },
+          "compatibility": { "supportsDeveloperRole": false }
+        }
+      }
+    },
+    // Inkling 2 Small uses a local provider id rather than colliding with the
+    // models.dev "thinkingmachines" provider: that catalog entry keys ~40
+    // Tinker models, and a collision would merge all of them into the EnMaaS
+    // config. The package is pinned to the OpenAI-compatible runtime and the
+    // wire modelID aliases the EnMaaS gateway id.
+    "inkling": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.enmaas.devshift.net/v1",
+        "apiKey": "{env:ENMAAS_API_KEY}"
+      },
+      "env": ["ENMAAS_API_KEY"],
+      "models": {
+        "Inkling-2-Small": {
+          "modelID": "rits/thinkingmachines/Inkling-2-Small",
+          "name": "Inkling 2 Small (EnMaaS)",
+          "reasoning": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 1048576, "output": 1048576 },
           "compatibility": { "supportsDeveloperRole": false }
         }
       }
