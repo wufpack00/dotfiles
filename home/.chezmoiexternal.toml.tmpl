@@ -19,6 +19,13 @@
     type = "file"
     url = "https://github.com/vanstrouble/caffeine-dose-alfred-workflow/releases/download/{{ (gitHubLatestRelease "vanstrouble/caffeine-dose-alfred-workflow").TagName }}/caffeine-dose-{{ (gitHubLatestRelease "vanstrouble/caffeine-dose-alfred-workflow").TagName }}.alfredworkflow"
 
+{{-   if .work }}
+
+[".config/alfred/workflows/jira-for-alfred.alfredworkflow"]
+    type = "file"
+    url = "https://github.com/caleb531/jira-for-alfred/releases/download/{{ (gitHubLatestRelease "caleb531/jira-for-alfred").TagName }}/Jira.for.Alfred.Alfred.5.alfredworkflow"
+
+{{-   end }}
 
 [".config/iterm2/theme/Dracula.itermcolors"]
     type = "file"
