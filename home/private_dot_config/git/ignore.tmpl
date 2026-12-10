@@ -33,7 +33,7 @@
 Thumbs.db
 {{- end }}
 
-{{ if lookPath "claude" -}}
+{{ if has "claude-code" .preferences.aiTools -}}
 **/.claude/settings.local.json
 **/.claude/.cc-writes/
 {{- end }}

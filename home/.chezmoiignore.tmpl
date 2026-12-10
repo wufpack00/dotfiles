@@ -25,17 +25,19 @@ Library
 .DS_Store
 {{ end }}
 
-{{ if not (lookPath "claude") -}}
+{{ if not .preferences.aiTools -}}
+# no AI tooling selected
 .agents/**
+{{ end }}
+
+{{ if not (has "claude-code" .preferences.aiTools) -}}
 .claude/**
 {{ end }}
 
-{{ if not (stat "/Applications/ChatGPT.app") -}}
-.agents/**
+{{ if not (has "chatgpt" .preferences.aiTools) -}}
 .codex/**
 {{ end }}
 
-{{ if not (stat "/Applications/OpenCode.app") -}}
-.agents/**
+{{ if not (has "opencode-desktop" .preferences.aiTools) -}}
 .opencode/**
 {{ end }}

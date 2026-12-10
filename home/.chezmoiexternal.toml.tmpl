@@ -87,7 +87,7 @@
     exact = true
     stripComponents = 1
 
-{{ if or (lookPath "claude") (stat "/Applications/ChatGPT.app") -}}
+{{ if .preferences.aiTools -}}
 ["git-checkouts/llm-context"]
     type = "git-repo"
     url = "https://github.com/wufpack00/llm-context.git"

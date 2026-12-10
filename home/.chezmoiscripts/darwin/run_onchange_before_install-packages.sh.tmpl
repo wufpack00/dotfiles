@@ -43,12 +43,12 @@ set -eufo pipefail
 -}}
 {{- $casks = concat $casks ( list
   "bitwarden"
-  "obsidian"
-  "opencode-desktop" )
+  "obsidian" )
 -}}
 {{- end -}}
 
-{{- if or (has "claude-code" .preferences.aiTools) (has "chatgpt" .preferences.aiTools) -}}
+{{- /* always install rtk if we are installing AI tooling */ -}}
+{{- if .preferences.aiTools -}}
 {{- $brews = concat $brews ( list
   "rtk" )
 -}}

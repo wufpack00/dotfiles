@@ -66,12 +66,14 @@
 {{ $configureDock = promptBoolOnce . "preferences.manageDock" "Do you want to configure macOS dock items" false }}
 {{- end -}}
 
-{{- $choices := list "chatgpt" "claude" "claude-code" "google-gemini" "none" -}}
+{{- $choices := list "chatgpt" "claude" "claude-code" "google-gemini" "opencode-desktop" "none" -}}
+{{- $ai_tools_default := list "claude" -}}
+{{- if $work -}}{{- $ai_tools_default = list "opencode-desktop" -}}{{- end -}}
 {{- $ai_tools := promptMultichoiceOnce
     . "preferences.aiTools"
     "Which AI tool(s) should be installed"
     $choices
-    (list "none")
+    $ai_tools_default
 -}}
 {{- if has "none" $ai_tools }}{{ $ai_tools = list }}{{ end -}}
 
