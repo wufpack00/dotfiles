@@ -4,8 +4,11 @@
 set -eo pipefail
 
     {{ range $package := list
+      "chatgpt"
+      "claude-code"
       "docker"
       "docker-desktop"
+      "google-gemini"
     }}
     if brew list | grep "^{{ $package }}$" &> /dev/null; then
         echo "Removing Homebrew formula/casks..."
