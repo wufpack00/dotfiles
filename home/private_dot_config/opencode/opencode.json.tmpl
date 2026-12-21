@@ -1,125 +1,16 @@
 {
- // OpenCode 2.x configuration for CI agent runs.
+  // Personal OpenCode settings. Company defaults (model, share, agents,
+  // providers) live in ~/opencode.jsonc, synced on every chezmoi apply by
+  // .chezmoiscripts/darwin/run_after_update_05_sync-opencode-company-config.sh.tmpl
+  // (work machines only) — do not add them here.
+  // Precedence: this file (global) < ~/opencode.jsonc < project configs.
+  //
+  // The MCP servers only render on work machines; plugins and shell apply everywhere.
   "$schema": "https://opencode.ai/config.json",
-  // Default to a capable open weights model which is currently heavily subsidized.
-  "model": "zai/glm-5.3",
-  // Sharing isn't implemented in V2 yet; keep it off by default when it lands because we often expect usage on private data
-  "share": "disabled",
-  // OpenCode has really good support for "subagents" which you should consider using.
-  // For example, a simple pattern is to include "ask @sol for architecture review" in your prompts.
-  // The latestPins-tracked model pins below are auto-bumped to the newest
-  // models.dev family member by `just models-apply` (patterns live in
-  // configs/models.json, opencode.latestPins); do not hand-edit those.
-  "agents": {
-    // Other open weights models
-    "muse-spark": { "model": "meta/muse-spark-open", "mode": "subagent" },
-    "inkling": { "model": "inkling/Inkling-2-Small", "mode": "subagent" },
-    // OpenAI models
-    "sol": {
-      "model": "openai/gpt-6.2-sol",
-      "mode": "subagent",
-    },
-    "luna": {
-      "model": "openai/gpt-6-luna",
-      "mode": "subagent",
-    },
-    "astra": { "model": "openai/gpt-6.2-astra", "mode": "subagent" },
-    // Gemini models
-    "flash": {
-      "model": "google/gemini-3.8-flash",
-      "mode": "subagent",
-    },
-    "argon": { "model": "google/gemini-4-argon", "mode": "subagent" },
-    "carbon": { "model": "google/gemini-4-carbon", "mode": "subagent" },
-    "hydrogen": { "model": "google/gemini-4-hydrogen", "mode": "subagent" },
-    "neon": { "model": "google/gemini-4-neon", "mode": "subagent" },
-    // Anthropic models
-    "sonnet": { "model": "anthropic/claude-sonnet-5-5", "mode": "subagent" },
-    "opus": { "model": "anthropic/claude-opus-5-5", "mode": "subagent" },
-  },
-  "providers": {
-    // The hosted open-weight models ride OpenCode's builtin models.dev
-    // catalog: the provider IDs below collide with catalog providers, so
-    // their models, capabilities, and packages come from the catalog merge,
-    // and each entry's "modelID" aliases the wire ID the EnMaaS gateway
-    // expects. This block is hand-maintained (not generated); limits are the
-    // gateway-verified values from docs/gateway.md, overriding the catalog's
-    // upstream defaults where they differ.
-    "zai": {
-      "settings": { "baseURL": "https://api.enmaas.devshift.net/v1" },
-      "env": ["ENMAAS_API_KEY"],
-      "models": {
-        "glm-5.3": {
-          "modelID": "rits/zai-org/glm-5-3",
-          "limit": { "context": 1048576, "output": 131072 },
-          "compatibility": { "supportsDeveloperRole": false }
-        }
-      }
-    },
-    "meta": {
-      "settings": { "baseURL": "https://api.enmaas.devshift.net/v1" },
-      "env": ["ENMAAS_API_KEY"],
-      "models": {
-        // Reasoning model with tool calling; output is a client-side
-        // ceiling, not a gateway limit.
-        "muse-spark-open": {
-          "modelID": "rits/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
-          "limit": { "context": 1048576, "output": 131072 },
-          "compatibility": { "supportsDeveloperRole": false }
-        }
-      }
-    },
-    // Inkling 2 Small uses a local provider id rather than colliding with the
-    // models.dev "thinkingmachines" provider: that catalog entry keys ~40
-    // Tinker models, and a collision would merge all of them into the EnMaaS
-    // config. The package is pinned to the OpenAI-compatible runtime and the
-    // wire modelID aliases the EnMaaS gateway id.
-    "inkling": {
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "https://api.enmaas.devshift.net/v1",
-        "apiKey": "{env:ENMAAS_API_KEY}"
-      },
-      "env": ["ENMAAS_API_KEY"],
-      "models": {
-        "Inkling-2-Small": {
-          "modelID": "rits/thinkingmachines/Inkling-2-Small",
-          "name": "Inkling 2 Small (EnMaaS)",
-          "reasoning": true,
-          "modalities": { "input": ["text", "image"], "output": ["text"] },
-          "limit": { "context": 1048576, "output": 1048576 },
-          "compatibility": { "supportsDeveloperRole": false }
-        }
-      }
-    },
-    "google": {
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "https://api.enmaas.devshift.net/v1",
-        "apiKey": "{env:ENMAAS_API_KEY}"
-      },
-      "env": ["ENMAAS_API_KEY"]
-    },
-    "anthropic": {
-      "settings": { "baseURL": "https://api.enmaas.devshift.net/v1" },
-      "env": ["ENMAAS_API_KEY"],
-      "models": {
-        // The proxy only accepts thinking: {type: "adaptive"} for claude.
-        "claude-opus-5-5": {
-          "settings": { "thinking": { "type": "adaptive" } }
-        },
-        "claude-sonnet-5-5": {
-          "settings": { "thinking": { "type": "adaptive" } }
-        }
-      }
-    },
-    "openai": {
-      "settings": { "baseURL": "https://api.enmaas.devshift.net/v1" },
-      "env": ["ENMAAS_API_KEY"]
-    }
-  },
-  // Remote MCP servers live under mcp.servers in V2. workspace-mcp (Red Hat
-  // Google Workspace) uses OAuth; sign in with /mcps if it reports
+  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"],
+{{ if .work -}}
+  // Remote MCP servers live under mcp.servers in V2. workspace-mcp uses
+  // OAuth; sign in with /mcps if it reports
   // "needs authentication".
   "mcp": {
     "servers": {
@@ -151,5 +42,6 @@
       }
     }
   },
+{{- end }}
   "shell": "zsh"
 }
