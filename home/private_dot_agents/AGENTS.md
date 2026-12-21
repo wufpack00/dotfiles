@@ -25,7 +25,7 @@ repository-specific work.
 
 ## Tools
 
-- Library, API, and CLI documentation: ~/.agents/docs/tools/context7.md
+- Library, API, and CLI documentation: `~/.agents/docs/tools/context7.md`
 
 ## Skills
 

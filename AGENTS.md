@@ -51,7 +51,7 @@ Secrets are stored in 1Password and accessed via `op` CLI — never hardcode cre
 | `.tmpl`                | Go template — rendered before placement                     |
 | `run_onchange_before_` | Script runs before apply, re-runs when content hash changes |
 | `run_onchange_after_`  | Script runs after apply, re-runs when content hash changes  |
-| `run_after_update_`    | Script runs after every `chezmoi update`                    |
+| `run_after_update_`    | Plain `run_after_` script; runs after every `chezmoi apply` |
 
 ## Script Execution Order
 
@@ -61,7 +61,9 @@ Numbering prefix (01*, 02*, 03\_) controls ordering within a phase:
 1. `run_onchange_before_` — install packages (Homebrew)
 2. Files are applied
 3. `run_onchange_after_` — configure installed tools
-4. `run_after_update_` — uninstall/upgrade packages or plugins
+4. `run_after_update_` — uninstall/upgrade packages and configure tools;
+   `update_` is not a chezmoi attribute, so these are plain `run_after_`
+   scripts that run after every `chezmoi apply`
 
 ## Template Data Variables
 
@@ -109,14 +111,18 @@ Conditional packages go inside the relevant `{{ if }}` block (`.personal`, `.wor
 
 ## Agent integrations
 
-Managed in `home/.chezmoiscripts/darwin/run_onchange_after_01_install-cc-plugins.sh.tmpl`.
-Uninstalls/updates in `run_after_update_03_uninstall-update-cc-plugins.sh.tmpl`.
+OpenCode is the managed AI coding client. Its config is
+`home/private_dot_config/opencode/opencode.json.tmpl`: the superpowers plugin
+updates itself via its `#semver:*` version constraint, and work machines load
+extra skills via the `skills` entry. rtk initializes OpenCode's hooks in
+`home/.chezmoiscripts/darwin/run_onchange_after_05_rtk-init.sh.tmpl`; there
+are no Claude Code plugin scripts.
 
-Claude Code plugins, commands, and hooks are Claude-specific.
 Shared instructions and skills belong in the cross-runtime locations described below.
 
 ## Cross-runtime agent files
 
 - `AGENTS.md` is the canonical repository instruction file; `CLAUDE.md` is a compatibility import for Claude Code.
 - Shared user instructions are sourced from `home/private_dot_agents/AGENTS.md`.
-- Shared skills are sourced from `home/private_dot_agents/skills/` and exposed to Claude Code via `~/.claude/skills`.
+- `~/.config/opencode/AGENTS.md` symlinks to the shared `~/.agents/AGENTS.md`.
+- Shared skills are sourced from `home/private_dot_agents/skills/`; OpenCode discovers `~/.agents/skills` natively.
