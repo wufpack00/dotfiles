@@ -1,14 +1,14 @@
 {
   // Personal OpenCode settings. Company defaults (model, share, agents,
-  // providers) live in ~/opencode.jsonc, synced on every chezmoi apply by
-  // .chezmoiscripts/darwin/run_after_update_05_sync-opencode-company-config.sh.tmpl
-  // (work machines only) — do not add them here.
+  // providers) live in ~/opencode.jsonc, supplied by the work-only external
+  // in .chezmoiexternal.toml.tmpl and refreshed at most daily.
+  // Do not add company defaults here.
   // Precedence: this file (global) < ~/opencode.jsonc < project configs.
   //
   // The MCP servers only render on work machines; plugins and shell apply everywhere.
   "$schema": "https://opencode.ai/config.json",
   "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"],
-{{ if .work -}}
+{{- if .work }}
   // Remote MCP servers live under mcp.servers in V2. workspace-mcp uses
   // OAuth; sign in with /mcps if it reports
   // "needs authentication".

@@ -99,3 +99,11 @@
     type = "git-repo"
     url = "https://github.com/wufpack00/llm-context.git"
 {{- end }}
+
+{{ if and .work (stat "/Applications/OpenCode.app") -}}
+["opencode.jsonc"]
+    type = "file"
+    url = "https://gitlab.cee.redhat.com/global-engineering/harness-configs/-/raw/main/configs/opencode/opencode.jsonc"
+    refreshPeriod = "24h"
+    private = true
+{{- end }}
