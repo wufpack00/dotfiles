@@ -9,6 +9,10 @@ alias ll='ls -FlAhp --color=always'
 alias lo='logout'
 alias mkdir='mkdir -pv'
 alias numFiles='echo $(ls -1 | wc -l)'
+# Alias `opencode` to the CLI bundled with OpenCode desktop, when installed
+if [[ -x /Applications/OpenCode.app/Contents/Resources/opencode-cli ]]; then
+  alias opencode='/Applications/OpenCode.app/Contents/Resources/opencode-cli'
+fi
 alias path='echo -e ${PATH//:/\\n}'
 alias td='date +"%Y%m%d"'
 alias ts='date +"%Y%m%d%H%M%S"'
