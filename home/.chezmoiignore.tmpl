@@ -30,14 +30,6 @@ Library
 .agents/**
 {{ end }}
 
-{{ if not (has "claude-code" .preferences.aiTools) -}}
-.claude/**
-{{ end }}
-
-{{ if not (has "chatgpt" .preferences.aiTools) -}}
-.codex/**
-{{ end }}
-
 {{ if not (has "opencode-desktop" .preferences.aiTools) -}}
 .opencode/**
 {{ end }}
