@@ -106,6 +106,9 @@
 
 {{- writeToStdout "💡 Tip: you can re-enter your choices with `chezmoi init --data=false`.\n" -}}
 
+{{/* chezmoi 2.75.0 download progress bars leave the terminal in raw mode: https://github.com/twpayne/chezmoi/issues/5338 */}}
+progress = false
+
 [data]
   email = {{ $email | quote }}
   ephemeral = {{ $ephemeral }}
