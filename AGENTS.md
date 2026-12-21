@@ -5,6 +5,30 @@
 The agent must look up chezmoi documentation (via context7 or similar) before suggesting chezmoi-specific solutions.
 Do not guess based on general knowledge — chezmoi has specific mechanisms that are easy to misapply.
 
+### Verify runtime behavior before asserting it
+
+How chezmoi actually behaves at runtime — ordering, timing, when templates
+render, when scripts run — is integral to setting up this repo's scripts and
+templates. Such behavior is never "general knowledge," whether the question
+comes from the user or from the agent's own reasoning: verify it before
+asserting it, and especially before writing it into script comments or
+documentation.
+
+- Prefer context7 for documented behavior.
+  If doc passages appear to conflict, treat the behavior as unknown rather
+  than picking the reading that matches your assumption.
+- When docs are silent or ambiguous, verify with an isolated probe instead
+  of guessing:
+  - chezmoi: `chezmoi --config <empty.toml> --source <tmp-src>
+    --destination <tmp-dest> --persistent-state <tmp.db> apply`
+    (adjust `PATH` to control what `lookPath` can see)
+  - rtk: run `HOME=$(mktemp -d) rtk init <flags> --dry-run` before
+    scripting any `rtk init` behavior
+  - For scripts that modify files, prefer a write-enabled probe over
+    `--dry-run` alone: check the resulting file list, symlink targets, and
+    permissions, and run a second noninteractive apply. Content checks
+    alone miss mode drift.
+
 ## Project Overview
 
 A chezmoi-managed dotfiles repository supporting macOS (primary) and Linux (secondary).
@@ -36,8 +60,8 @@ Numbering prefix (01*, 02*, 03\_) controls ordering within a phase:
 
 1. `run_onchange_before_` — install packages (Homebrew)
 2. Files are applied
-3. `run_onchange_after_` — install CC plugins, configure Python, Dock, defaults
-4. `run_after_update_` — uninstall/upgrade packages, CC plugin maintenance
+3. `run_onchange_after_` — configure installed tools
+4. `run_after_update_` — uninstall/upgrade packages or plugins
 
 ## Template Data Variables
 
@@ -88,10 +112,11 @@ Conditional packages go inside the relevant `{{ if }}` block (`.personal`, `.wor
 Managed in `home/.chezmoiscripts/darwin/run_onchange_after_01_install-cc-plugins.sh.tmpl`.
 Uninstalls/updates in `run_after_update_03_uninstall-update-cc-plugins.sh.tmpl`.
 
-Claude Code plugins, commands, and hooks are Claude-specific. Shared instructions and skills belong in the cross-runtime locations described below.
+Claude Code plugins, commands, and hooks are Claude-specific.
+Shared instructions and skills belong in the cross-runtime locations described below.
 
 ## Cross-runtime agent files
 
 - `AGENTS.md` is the canonical repository instruction file; `CLAUDE.md` is a compatibility import for Claude Code.
 - Shared user instructions are sourced from `home/private_dot_agents/AGENTS.md`.
-- Shared skills are sourced from `home/private_dot_agents/skills/` and exposed to Claude Code through `~/.claude/skills`.
+- Shared skills are sourced from `home/private_dot_agents/skills/` and exposed to Claude Code via `~/.claude/skills`.

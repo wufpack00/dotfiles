@@ -1,0 +1,80 @@
+{{ if and (lookPath "rtk") .preferences.aiTools -}}
+#!/bin/bash
+
+set -eufo pipefail
+
+# Initialize rtk globally for each selected AI tool.
+#
+# Global init is hooks only (no RTK.md / @RTK.md awareness files) because
+# ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md are symlinks into the shared
+# ~/.agents/AGENTS.md, which is managed by chezmoi and would revert any
+# awareness reference on the next apply.
+#
+# The script is only rendered when rtk is on PATH (lookPath is evaluated when
+# the script's turn comes in the apply order, after the run_onchange_before_
+# install-packages script has run, so a fresh machine initializes rtk on the
+# first apply after rtk is installed).
+#
+# run_onchange_ hashes the rendered contents of this script, so it re-runs
+# exactly when those contents change: the tool selection, this script, or
+# the rtk version embedded below (an rtk upgrade that happens during an
+# apply is picked up by the next apply).
+# rtk version: {{ output "rtk" "--version" | trim }}
+
+{{ if has "claude-code" .preferences.aiTools -}}
+# Claude Code: PreToolUse hook in ~/.claude/settings.json
+rtk init --global --hook-only --auto-patch
+{{ end -}}
+{{ if has "opencode-desktop" .preferences.aiTools -}}
+# OpenCode: plugin in ~/.config/opencode/plugins. rtk's --opencode always
+# includes Claude Code setup, so ~/.claude/settings.json gets the Claude
+# hook even when claude-code is not selected (the work-machine default).
+# In that case remove what rtk just created, but only when ~/.claude/
+# settings.json did not exist before this init ran, so user-owned Claude
+# config is never touched.
+{{ if not (has "claude-code" .preferences.aiTools) -}}
+opencode_claude_settings="$HOME/.claude/settings.json"
+opencode_claude_fresh=0
+if [ ! -e "$opencode_claude_settings" ]; then
+  opencode_claude_fresh=1
+fi
+rtk init --global --opencode --hook-only --auto-patch
+if [ "$opencode_claude_fresh" = "1" ]; then
+  rm -f "$opencode_claude_settings"
+  rmdir "$HOME/.claude" 2>/dev/null || true
+fi
+{{ else -}}
+rtk init --global --opencode --hook-only --auto-patch
+{{ end -}}
+{{ end -}}
+{{ if has "google-gemini" .preferences.aiTools -}}
+# Gemini CLI: hook in ~/.gemini/hooks
+rtk init --global --gemini --hook-only --auto-patch
+{{ end -}}
+{{ if has "chatgpt" .preferences.aiTools -}}
+# Codex CLI: rtk has no hook-only mode for codex, so init fully and then
+# undo the parts outside hooks-only. ~/.codex/AGENTS.md symlinks to
+# ~/.agents/AGENTS.md, which chezmoi manages: restore its content in place
+# (cp, not mv, so the file mode and owner chezmoi set are preserved — moving
+# the mktemp backup over it would clobber them with 0600) and drop the
+# ~/.codex/RTK.md awareness file. The trap restores the file even if rtk
+# init fails partway through. The ~/.codex/hooks.json PreToolUse hook is
+# kept.
+codex_agents="$HOME/.agents/AGENTS.md"
+if [ -f "$codex_agents" ]; then
+  codex_agents_backup="$(mktemp)"
+  cp "$codex_agents" "$codex_agents_backup"
+  restore_codex_agents() {
+    cp "$codex_agents_backup" "$codex_agents"
+    rm -f "$codex_agents_backup"
+  }
+  trap restore_codex_agents EXIT
+  rtk init --global --codex
+  trap - EXIT
+  restore_codex_agents
+else
+  rtk init --global --codex
+fi
+rm -f "$HOME/.codex/RTK.md"
+{{ end -}}
+{{- end -}}
