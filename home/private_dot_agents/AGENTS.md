@@ -25,6 +25,8 @@ repository-specific work.
 
 ## Tools
 
+- Use Context7 to fetch current docs before writing code or stating facts about any library, framework, SDK, API,
+  CLI tool, or cloud service, even when confident.
 - Library, API, and CLI documentation: `~/.agents/docs/tools/context7.md`
 
 ## Skills

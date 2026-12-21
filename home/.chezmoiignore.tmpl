@@ -28,6 +28,7 @@ Library
 {{ if not .preferences.aiTools -}}
 # no AI tooling selected
 .agents/**
+.config/opencode/AGENTS.md
 {{ end }}
 
 {{ if not (has "opencode-desktop" .preferences.aiTools) -}}
