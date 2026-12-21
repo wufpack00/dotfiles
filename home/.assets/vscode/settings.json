@@ -26,6 +26,7 @@
   "editor.formatOnSave": true,
   "files.associations": {
     "*.json": "jsonc",
+    "*.tmpl": "go-template",
   },
   "files.autoSave": "onFocusChange",
   "terminal.external.osxExec": "iTerm.app",
