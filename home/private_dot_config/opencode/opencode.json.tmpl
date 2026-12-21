@@ -5,15 +5,16 @@
   // Do not add company defaults here.
   // Precedence: this file (global) < ~/opencode.jsonc < project configs.
   //
-  // The MCP servers only render on work machines; plugins and shell apply everywhere.
+  // Plugins and shell apply everywhere; MCP servers other than context7 and
+  // the skills entry render only on work machines.
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"],
-{{- if .work }}
-  // Remote MCP servers live under mcp.servers in V2. workspace-mcp uses
-  // OAuth; sign in with /mcps if it reports
-  // "needs authentication".
+  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git#semver:*"],
+  // Remote MCP servers live under mcp.servers in V2.
   "mcp": {
     "servers": {
+{{- if .work }}
+      // workspace-mcp uses OAuth; sign in with /mcps if it reports
+      // "needs authentication".
       "workspace-mcp": {
         "type": "remote",
         "url": "https://gworkspace.corp.redhat.com/mcp",
@@ -36,12 +37,19 @@
         "type": "remote",
         "url": "https://docs-mcp.api.redhat.com/mcp"
       },
+      "dataverse": {
+        "type": "remote",
+        "url": "https://mcp.dataverse.redhat.com/mcp/"
+      },
+{{- end }}
       "context7": {
         "type": "remote",
         "url": "https://mcp.context7.com/mcp/oauth"
       }
     }
   },
+{{- if .work }}
+  "skills": ["~/git-checkouts/ansible-cc-plugins/plugins"],
 {{- end }}
   "shell": "zsh"
 }

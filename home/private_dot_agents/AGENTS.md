@@ -23,6 +23,10 @@ repository-specific work.
 
 - Commit format and attribution: `~/.agents/docs/git/conventional-commits.md`
 
+## Tools
+
+- Library, API, and CLI documentation: ~/.agents/docs/tools/context7.md
+
 ## Skills
 
 - Shared skills are installed in `~/.agents/skills/`.
