@@ -1,20 +1,44 @@
 {{- if eq .chezmoi.os "darwin" -}}
 #!/usr/bin/env bash
+set -eufo pipefail
 
-# Grab current setting
-if current=$(defaults read com.googlecode.iterm2 PrefsCustomFolder 2>/dev/null); then
+# Point iTerm2 at the shared preferences in this repo
+prefs_dir="{{ .chezmoi.homeDir }}/.config/iterm2/preferences"
+if [[ "$(defaults read com.googlecode.iterm2 PrefsCustomFolder 2>/dev/null || true)" != "${prefs_dir}" ]]; then
+    # Specify the preferences directory
+    defaults write com.googlecode.iterm2 PrefsCustomFolder -string "${prefs_dir}"
 
-    if [[ ${current} != "{{ .chezmoi.homeDir }}/.config/iterm2/preferences" ]]; then
+    # Tell iTerm2 to use the custom preferences in the directory
+    defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 
-        # Specify the preferences directory
-        defaults write com.googlecode.iterm2 PrefsCustomFolder -string "{{ .chezmoi.homeDir }}/.config/iterm2/preferences"
-
-        # Tell iTerm2 to use the custom preferences in the directory
-        defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
-
-        echo "Set shared iTerm2 preferences: {{ .chezmoi.homeDir }}/.config/iterm2/preferences"
-        exit 0
-    fi
+    echo "Set shared iTerm2 preferences: ${prefs_dir}"
 fi
 
+# The default profile designation ("Default Bookmark Guid") is a main settings
+# key, not a profile attribute, so it cannot be set from a dynamic profile
+# (https://iterm2.com/documentation-dynamic-profiles.html). Bootstrap it per
+# machine type:
+#   work machines     -> the dynamic profile installed by this repo at
+#                        ~/Library/Application Support/iTerm2/DynamicProfiles/work.plist,
+#                        whose GUID is "<hostname>-default"
+#   personal machines -> the built-in "Default" profile
+# The write is if-different so repeated applies add no churn; this also
+# self-heals a wrong GUID pulled in from the other machine type via git.
+# Note: no other profile in the shared preferences may use the dynamic
+# profile's GUID or iTerm2 ignores the dynamic profile.
+plist="${prefs_dir}/com.googlecode.iterm2.plist"
+guid="{{ if .work -}}{{ .hostname }}-default{{ else -}}DA7FB8AC-5F0F-4EDB-B4FD-5C7092644812{{ end }}"
+
+if [[ ! -f "${plist}" ]]; then
+    echo "iTerm2 preferences not found at ${plist}; skipping default profile setup" >&2
+    exit 0
+fi
+
+current=$(/usr/libexec/PlistBuddy -c "Print ':Default Bookmark Guid'" "${plist}" 2>/dev/null || true)
+if [[ "${current}" != "${guid}" ]]; then
+    # Set fails when the key is missing; Add fails when it exists
+    /usr/libexec/PlistBuddy -c "Set ':Default Bookmark Guid' '${guid}'" "${plist}" 2>/dev/null ||
+        /usr/libexec/PlistBuddy -c "Add ':Default Bookmark Guid' string '${guid}'" "${plist}"
+    echo "Set iTerm2 default profile GUID to ${guid}"
+fi
 {{- end }}

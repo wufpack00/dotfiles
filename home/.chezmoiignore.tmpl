@@ -25,6 +25,11 @@ Library
 .DS_Store
 {{ end }}
 
+{{ if not .work }}
+# only manage the work iTerm2 dynamic profile on work computers
+Library/Application Support/iTerm2/DynamicProfiles/work.plist
+{{ end }}
+
 {{ if not .preferences.aiTools -}}
 # no AI tooling selected
 .agents/**
