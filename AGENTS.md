@@ -97,6 +97,9 @@ The following checks run on every commit via `.pre-commit-config.yaml`:
 - **editorconfig-checker** — consistent formatting
 - Standard checks: large files, merge conflicts, trailing whitespace, private keys
 
+`home/.chezmoiscripts/run_after_install-pre-commit-hooks.sh.tmpl` installs the hooks on every apply, in this repo and
+in the global git template (`init.templateDir`), so future clones of repos with a `.pre-commit-config.yaml` get them too.
+
 ## Adding Packages
 
 Homebrew packages are managed in `home/.chezmoiscripts/darwin/run_onchange_before_install-packages.sh.tmpl`.

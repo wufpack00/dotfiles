@@ -1,0 +1,18 @@
+{{ if lookPath "pre-commit" -}}
+#!/bin/bash
+
+set -eufo pipefail
+
+# Install pre-commit git hooks. Runs on every apply because both commands are
+# fast and idempotent. The script renders empty, and so is skipped, when
+# pre-commit is not on PATH; a later apply installs the hooks.
+#
+# - The global git template (init.templateDir in ~/.config/git/config) gives
+#   every future clone a hook that runs pre-commit when the repo has a
+#   .pre-commit-config.yaml and does nothing otherwise.
+# - This dotfiles repo needs its own install because chezmoi clones it before
+#   the git config exists.
+
+pre-commit init-templatedir {{ joinPath .chezmoi.homeDir ".config/git/template" | quote }} >/dev/null
+cd {{ .chezmoi.workingTree | quote }} && pre-commit install >/dev/null
+{{ end -}}

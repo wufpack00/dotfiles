@@ -18,6 +18,7 @@
 
 [init]
   defaultBranch = {{ .defaultGitBranch }}
+  templateDir = {{ .chezmoi.homeDir }}/.config/git/template
 
 [project]
   checkout-dir = {{- .chezmoi.homeDir -}}/git-checkouts
