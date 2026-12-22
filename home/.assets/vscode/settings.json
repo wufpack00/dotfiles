@@ -33,6 +33,5 @@
   "terminal.integrated.fontFamily": "MesloLGS NF",
   "terminal.integrated.rightClickBehavior": "copyPaste",
   "terminal.integrated.shell.osx": "zsh",
-  "workbench.colorTheme": "Dracula",
-  "claudeCode.preferredLocation": "panel",
+  "workbench.colorTheme": "Dracula"
 }

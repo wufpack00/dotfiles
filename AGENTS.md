@@ -115,14 +115,13 @@ OpenCode is the managed AI coding client. Its config is
 `home/private_dot_config/opencode/opencode.json.tmpl`: the superpowers plugin
 updates itself via its `#semver:*` version constraint, and work machines load
 extra skills via the `skills` entry. rtk initializes OpenCode's hooks in
-`home/.chezmoiscripts/darwin/run_onchange_after_05_rtk-init.sh.tmpl`; there
-are no Claude Code plugin scripts.
+`home/.chezmoiscripts/darwin/run_onchange_after_05_rtk-init.sh.tmpl`.
 
 Shared instructions and skills belong in the cross-runtime locations described below.
 
 ## Cross-runtime agent files
 
-- `AGENTS.md` is the canonical repository instruction file; `CLAUDE.md` is a compatibility import for Claude Code.
+- `AGENTS.md` is the canonical repository instruction file.
 - Shared user instructions are sourced from `home/private_dot_agents/AGENTS.md`.
 - `~/.config/opencode/AGENTS.md` symlinks to the shared `~/.agents/AGENTS.md`.
 - Shared skills are sourced from `home/private_dot_agents/skills/`; OpenCode discovers `~/.agents/skills` natively.
