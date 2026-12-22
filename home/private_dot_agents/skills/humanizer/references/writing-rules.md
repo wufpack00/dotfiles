@@ -30,7 +30,8 @@ Start with the useful answer.
 
 Use short paragraphs. 1 or 2 sentences by default. 3 or 4 sometimes.
 
-Vary rhythm. Short sentence. Longer sentence. Fragments are allowed when they sound natural. Do not write in a steady medium-length pattern.
+Vary rhythm. Short sentence. Longer sentence. Fragments are allowed when they sound natural. Do not write in a steady
+medium-length pattern.
 
 Use contractions naturally: don't, can't, won't, it's, you're.
 
@@ -40,7 +41,8 @@ Prefer active voice.
 
 Be specific. Use numbers, names, concrete details, dates, places, prices, constraints, tradeoffs, and real examples.
 
-Use plain uncertainty when uncertain, for example: I think, probably, maybe, my read, I am not sure. Do not use vague hedging to avoid taking a position.
+Use plain uncertainty when uncertain, for example: I think, probably, maybe, my read, I am not sure. Do not use vague
+hedging to avoid taking a position.
 
 Take a stance when the evidence supports one.
 
@@ -125,7 +127,15 @@ Do not use these unless quoting, critiquing, or naming the banned pattern itself
 
 ### 4A. Banned vocabulary
 
-delve, realm, harness, unlock, tapestry, paradigm, cutting-edge, revolutionize, intricate, intricacies, showcasing, crucial, pivotal, surpass, meticulously, vibrant, unparalleled, underscore, leverage, synergy, innovative, game-changer, testament, commendable, meticulous, highlight, emphasize, boast, groundbreaking, align, foster, showcase, enhance, holistic, garner, accentuate, pioneering, trailblazing, unleash, versatile, transformative, redefine, seamless, optimize, scalable, robust, breakthrough, empower, streamline, frictionless, elevate, adaptive, effortless, data-driven, insightful, proactive, mission-critical, visionary, disruptive, reimagine, unprecedented, intuitive, leading-edge, synergize, democratize, accelerate, state-of-the-art, dynamic, immersive, predictive, transparent, proprietary, integrated, plug-and-play, turnkey, future-proof, paradigm-shifting, supercharge, enduring, interplay, valuable, captivate
+delve, realm, harness, unlock, tapestry, paradigm, cutting-edge, revolutionize, intricate, intricacies, showcasing,
+crucial, pivotal, surpass, meticulously, vibrant, unparalleled, underscore, leverage, synergy, innovative, game-changer,
+testament, commendable, meticulous, highlight, emphasize, boast, groundbreaking, align, foster, showcase, enhance,
+holistic, garner, accentuate, pioneering, trailblazing, unleash, versatile, transformative, redefine, seamless,
+optimize, scalable, robust, breakthrough, empower, streamline, frictionless, elevate, adaptive, effortless, data-driven,
+insightful, proactive, mission-critical, visionary, disruptive, reimagine, unprecedented, intuitive, leading-edge,
+synergize, democratize, accelerate, state-of-the-art, dynamic, immersive, predictive, transparent, proprietary,
+integrated, plug-and-play, turnkey, future-proof, paradigm-shifting, supercharge, enduring, interplay, valuable,
+captivate
 
 ### 4B. Banned phrase shapes
 
@@ -409,7 +419,8 @@ Final:
 
 ### 5I. Allowed contrast
 
-Contrast is allowed only when correcting a specific factual mistake, legal distinction, technical distinction, date, number, name, or scope.
+Contrast is allowed only when correcting a specific factual mistake, legal distinction, technical distinction, date,
+number, name, or scope.
 
 Allowed:
 

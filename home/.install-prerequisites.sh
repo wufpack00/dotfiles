@@ -41,7 +41,6 @@ if ! has_homebrew; then
     HOMEBREW_REPOSITORY="${HOMEBREW_PREFIX}/Homebrew"
   fi
 
-
   # only install homebrew if repository directory does not exist
   if [ ! -d "$HOMEBREW_REPOSITORY" ]; then
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -62,7 +61,7 @@ if ! has_1password; then
   echo "Opening 1Password. Please log into your account and enable CLI integration."
   open "/Applications/1Password.app"
   echo "Press Enter to continue."
-  read
+  read -r _
 fi
 
 # symlink the brew installed op to /usr/local/bin so chezmoi can find it by default

@@ -3,6 +3,8 @@ name: explain-code
 description: Explains code with visual diagrams and analogies. Use when explaining how code works, teaching about a codebase, or when the user asks "how does this work?"
 ---
 
+# Explain Code
+
 When explaining code, always include:
 
 1. **Start with an analogy**: Compare the code to something from everyday life

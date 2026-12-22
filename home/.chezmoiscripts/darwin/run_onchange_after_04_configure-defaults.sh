@@ -2,7 +2,6 @@
 # https://git.herrbischoff.com/awesome-macos-command-line/about/
 set -eufo pipefail
 
-
 # Expand save panel by default
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
@@ -18,7 +17,6 @@ defaults write NSGlobalDomain AppleInterfaceStyle Dark
 
 # Save screenshots to the desktop
 mkdir -p "${HOME}/Desktop/screenshots" && defaults write com.apple.screencapture location -string "${HOME}/Desktop/screenshots"
-
 
 # Set Documents as the default location for new Finder windows
 # For other paths, use `PfLo` and `file:///full/path/here/`
@@ -48,7 +46,6 @@ defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
 
 # Keep folders on top when sorting by name
 defaults write com.apple.finder _FXSortFoldersFirst -bool true
-
 
 # Avoid creating .DS_Store files on network or USB volumes
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true

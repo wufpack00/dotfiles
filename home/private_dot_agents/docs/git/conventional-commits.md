@@ -2,7 +2,7 @@
 
 When committing changes, use the Conventional Commits format:
 
-```
+```text
 <type>[optional scope]: <description>
 
 [optional body]

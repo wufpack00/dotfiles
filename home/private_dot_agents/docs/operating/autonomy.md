@@ -3,8 +3,10 @@
 ## Default autonomy
 
 - Small tasks involving one file or output can be completed directly.
-- For multi-file or multi-output tasks, present a concise plan before implementation and wait for approval when the plan materially affects the approach.
-- Read external systems freely. Ask before writing to or sending anything through external systems such as Google Workspace, Slack, or Jira.
+- For multi-file or multi-output tasks, present a concise plan before implementation and wait for approval when the plan
+  materially affects the approach.
+- Read external systems freely. Ask before writing to or sending anything through external systems such as Google
+  Workspace, Slack, or Jira.
 - Never delete files without explicit approval.
 - Never send messages without explicit confirmation.
 
